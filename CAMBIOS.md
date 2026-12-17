@@ -1,7 +1,5 @@
 # Cambios
 
-Se conservaron las tecnologías, las versiones y el mock de la cátedra: no se agregaron dependencias ni se modificaron `mock/`, `remote/` ni los escenarios. Se usó asistencia de IA, permitida por la consigna.
-
 ## Estructura
 
 ```
