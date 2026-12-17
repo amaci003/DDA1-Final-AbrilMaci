@@ -70,7 +70,7 @@ Esta prueba no cubre Room real ni la interfaz.
 
 ### En el emulador
 
-La app compiló en Android Studio y se ejecutó en un Pixel 7 virtual (API 37.2) con el escenario `normal`:
+La app compiló en Android Studio y se ejecutó en un Pixel 7 virtual (API 37.2). Salvo que se indique otro, el escenario es `NORMAL`:
 
 | Prueba | Resultado |
 |---|---|
@@ -78,5 +78,6 @@ La app compiló en Android Studio y se ejecutó en un Pixel 7 virtual (API 37.2)
 | Esperar más de 30 s | R01 se bloquea solo y muestra el motivo ([captura](capturas/02_telemetria_vencida.png)) |
 | Solicitar en R01 y girar | El resultado "Aceptada" se ve con la pantalla girada ([captura](capturas/03_aceptada_tras_giro.png)) |
 | Activar "Solo críticos" | Quedan R02 (batería 15%) y R03 (ERROR), 2 de 3 ([captura](capturas/04_solo_criticos.png)) |
+| Escenario `HTTP_ERROR`, reabriendo la app con datos guardados | Avisa el error 503 y conserva los 3 robots ([captura](capturas/05_error_con_datos_guardados.png)) |
 
-Los demás escenarios (errores, flota vacía, rechazo y resultado desconocido) se comprobaron solo en la prueba de lógica.
+Los demás escenarios (error sin datos guardados, flota vacía, rechazo y resultado desconocido) se comprobaron solo en la prueba de lógica.
