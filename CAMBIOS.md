@@ -79,5 +79,7 @@ La app compiló en Android Studio y se ejecutó en un Pixel 7 virtual (API 37.2)
 | Solicitar en R01 y girar | El resultado "Aceptada" se ve con la pantalla girada ([captura](capturas/03_aceptada_tras_giro.png)) |
 | Activar "Solo críticos" | Quedan R02 (batería 15%) y R03 (ERROR), 2 de 3 ([captura](capturas/04_solo_criticos.png)) |
 | Escenario `HTTP_ERROR`, reabriendo la app con datos guardados | Avisa el error 503 y conserva los 3 robots ([captura](capturas/05_error_con_datos_guardados.png)) |
+| `operationMode` en `TIMEOUT`, solicitar en R01 | Resultado desconocido, distinto de un rechazo ([captura](capturas/06_resultado_desconocido.png)) |
+| `operationMode` en `ACCEPTED`, solicitar en R01 | Aceptada, sin afirmar que se ejecutó ([captura](capturas/07_solicitud_aceptada.png)) |
 
-Los demás escenarios (error sin datos guardados, flota vacía, rechazo y resultado desconocido) se comprobaron solo en la prueba de lógica.
+Los demás escenarios (error sin datos guardados, flota vacía y rechazo) se comprobaron solo en la prueba de lógica.
