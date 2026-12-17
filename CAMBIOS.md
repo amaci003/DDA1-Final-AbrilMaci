@@ -77,5 +77,6 @@ La app compiló en Android Studio y se ejecutó en un Pixel 7 virtual (API 37.2)
 | Abrir la app | Muestra los 3 robots y R01 permite solicitar ([captura](capturas/01_flota_inicial.png)) |
 | Esperar más de 30 s | R01 se bloquea solo y muestra el motivo ([captura](capturas/02_telemetria_vencida.png)) |
 | Solicitar en R01 y girar | El resultado "Aceptada" se ve con la pantalla girada ([captura](capturas/03_aceptada_tras_giro.png)) |
+| Activar "Solo críticos" | Quedan R02 (batería 15%) y R03 (ERROR), 2 de 3 ([captura](capturas/04_solo_criticos.png)) |
 
-Los demás escenarios (filtro, errores, flota vacía, rechazo y resultado desconocido) se comprobaron solo en la prueba de lógica.
+Los demás escenarios (errores, flota vacía, rechazo y resultado desconocido) se comprobaron solo en la prueba de lógica.
