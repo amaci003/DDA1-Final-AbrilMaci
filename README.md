@@ -1,4 +1,7 @@
-# Robot Operations Monitor — Base del examen final DAI
+# Robot Operations Monitor — Final DAI
+
+> **Entrega:** las cuatro consignas están resueltas. Qué se cambió, por qué y cómo se probó: [CAMBIOS.md](CAMBIOS.md).
+> Lo que sigue es el README original de la cátedra; la sección "Código inicial" describe la base, no esta entrega.
 
 Proyecto adaptado de **Jornadas** (`android.zip`) con el mismo Gradle Wrapper, AGP, Kotlin, compilador Compose, SDK y conjunto de dependencias. Se reemplazó el caso de jornadas por supervisión de robots y se cambió el identificador de aplicación para no sobrescribir Jornadas en el dispositivo. Se configuró Release con minificación para mantener la concordancia con la defensa escrita.
 
