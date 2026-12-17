@@ -10,9 +10,9 @@ import androidx.room.PrimaryKey
 import androidx.room.Query
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.Transaction
 import kotlinx.coroutines.flow.Flow
 
-// Infraestructura disponible, todavía no integrada en la aplicación inicial.
 @Entity(tableName = "robots")
 data class RobotEntity(
     @PrimaryKey val id: String,
@@ -21,6 +21,17 @@ data class RobotEntity(
     val battery: Int,
     val status: String,
     val updatedAt: Long
+)
+
+/**
+ * Una sola fila con la última consulta exitosa. Sin ella, una tabla vacía no permitiría saber
+ * si la flota está vacía de verdad o si nunca se pudo consultar.
+ */
+@Entity(tableName = "sincronizacion")
+data class SincronizacionEntity(
+    @PrimaryKey val id: Int = 0,
+    val cantidad: Int,
+    val sincronizadaEn: Long
 )
 
 @Dao
@@ -33,9 +44,25 @@ interface RobotDao {
 
     @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insertarTodos(robots: List<RobotEntity>)
+
+    @Query("SELECT * FROM sincronizacion WHERE id = 0")
+    fun observarSincronizacion(): Flow<SincronizacionEntity?>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun guardarSincronizacion(sincronizacion: SincronizacionEntity)
+
+    /** Reemplazo atómico: si algo falla se deshace todo y queda la flota anterior. */
+    @Transaction
+    suspend fun reemplazarTodos(robots: List<RobotEntity>, sincronizadaEn: Long) {
+        eliminarTodos()
+        insertarTodos(robots)
+        guardarSincronizacion(
+            SincronizacionEntity(cantidad = robots.size, sincronizadaEn = sincronizadaEn)
+        )
+    }
 }
 
-@Database(entities = [RobotEntity::class], version = 1, exportSchema = false)
+@Database(entities = [RobotEntity::class, SincronizacionEntity::class], version = 1, exportSchema = false)
 abstract class RobotDatabase : RoomDatabase() {
     abstract fun robotDao(): RobotDao
 
