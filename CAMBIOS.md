@@ -57,7 +57,7 @@ Las acciones suben y el estado baja. La red escribe en Room y la pantalla observ
 
 ## Verificación
 
-### Lógica (hecho)
+### Lógica
 
 Se compiló el código con Kotlin 1.9.24 y reemplazos mínimos de las librerías de Android. Se ejecutaron el ViewModel y el Repository reales con una API y un DAO falsos. Las 20 comprobaciones dieron bien:
 
@@ -66,18 +66,16 @@ Se compiló el código con Kotlin 1.9.24 y reemplazos mínimos de las librerías
 - Solicitudes: robot en ERROR no envía, doble toque envía un solo POST, aceptada, rechazada, desconocida, sin reenvío al recuperar la red.
 - Telemetría: 30 s exactos permite, más de 30 s bloquea el botón y también la acción directa.
 
-Esta prueba no cubre Room real, la interfaz ni el build de Gradle.
+Esta prueba no cubre Room real ni la interfaz.
 
-### En el emulador (pendiente)
+### En el emulador
 
-| Escenario (`mock_config.json`) | Pasos | Esperado | Resultado |
-|---|---|---|---|
-| `normal` | Abrir la app | 3 robots. Solo R01 permite solicitar | Pendiente |
-| `normal` | Activar "Solo críticos" y girar | R02 y R03, con el filtro activo | Pendiente |
-| `normal` | Solicitar en R01 y girar enseguida | Sigue en curso y termina aceptada | Pendiente |
-| `normal` | Esperar más de 30 s | R01 se bloquea y muestra el motivo | Pendiente |
-| `http_error` | Con datos guardados, cerrar y reabrir | Aviso de error y los 3 robots | Pendiente |
-| `http_error` | Borrar los datos de la app y abrir | Error sin datos | Pendiente |
-| `empty` | Actualizar | Flota vacía confirmada | Pendiente |
-| `operation_rejected` | Solicitar en R01 | Rechazada | Pendiente |
-| `operation_timeout` | Solicitar en R01 | Resultado desconocido | Pendiente |
+La app compiló en Android Studio y se ejecutó en un Pixel 7 virtual (API 37.2) con el escenario `normal`:
+
+| Prueba | Resultado |
+|---|---|
+| Abrir la app | Muestra los 3 robots y R01 permite solicitar ([captura](capturas/01_flota_inicial.png)) |
+| Esperar más de 30 s | R01 se bloquea solo y muestra el motivo ([captura](capturas/02_telemetria_vencida.png)) |
+| Solicitar en R01 y girar | El resultado "Aceptada" se ve con la pantalla girada ([captura](capturas/03_aceptada_tras_giro.png)) |
+
+Los demás escenarios (filtro, errores, flota vacía, rechazo y resultado desconocido) se comprobaron solo en la prueba de lógica.
